@@ -22,6 +22,6 @@
   <rect x="120" y="600" width="150" height="14" rx="4" fill="#0a1428"/>
   <g fill="#0a1428"><circle cx="180" cy="560" r="16"/><path d="M168 640 Q168 572 180 572 Q194 572 198 640 Z"/></g>
   <path d="M164 574 Q136 610 150 690 L190 690 Q176 620 190 576 Z" fill="#c92a3a"/>
-  <text x="42" y="772" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="18" letter-spacing="4" fill="#ffb020">সিনেমাঘর অরিজিনাল</text>
-  <text x="40" y="846" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="72" font-weight="700" fill="#ffffff">নীল জোছনা</text>
+  <text x="42" y="772" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3" fill="#ffb020">CINEMAGHOR ORIGINAL</text>
+  <text x="40" y="846" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Blue Moon</text>
 </svg>
