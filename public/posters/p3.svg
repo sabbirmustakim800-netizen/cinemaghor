@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0406"/><stop offset=".5" stop-color="#2a0808"/><stop offset=".75" stop-color="#7a1f0c"/><stop offset="1" stop-color="#0a0406"/>
+    </linearGradient>
+    <radialGradient id="fire" cx=".62" cy=".66" r=".48">
+      <stop offset="0" stop-color="#ff9a3d" stop-opacity=".95"/><stop offset=".45" stop-color="#ff5a1f" stop-opacity=".5"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#fire)"/>
+  <g fill="#0c0607">
+    <rect x="0" y="320" width="90" height="300"/><rect x="86" y="390" width="70" height="230"/><rect x="150" y="280" width="80" height="340"/><rect x="240" y="420" width="70" height="200"/><rect x="310" y="350" width="90" height="270"/><rect x="400" y="430" width="70" height="190"/><rect x="470" y="300" width="110" height="320"/>
+  </g>
+  <g fill="#ffb020" opacity=".45">
+    <rect x="24" y="360" width="10" height="14"/><rect x="52" y="404" width="10" height="14"/><rect x="108" y="430" width="10" height="14"/><rect x="182" y="330" width="10" height="14"/><rect x="204" y="392" width="10" height="14"/><rect x="338" y="400" width="10" height="14"/><rect x="368" y="454" width="10" height="14"/><rect x="498" y="350" width="10" height="14"/><rect x="532" y="420" width="10" height="14"/>
+  </g>
+  <rect x="0" y="600" width="600" height="300" fill="#080405"/>
+  <ellipse cx="360" cy="670" rx="150" ry="30" fill="#ff7a2a" opacity=".25"/>
+  <g fill="#050203">
+    <circle cx="236" cy="500" r="22"/>
+    <path d="M196 660 Q204 528 236 526 Q270 528 278 660 Z"/>
+    <path d="M196 660 L180 710 L206 710 L226 664 Z"/>
+    <path d="M278 660 L296 710 L270 710 L250 664 Z"/>
+  </g>
+  <g fill="#ffb020"><circle cx="430" cy="560" r="3"/><circle cx="470" cy="520" r="2"/><circle cx="510" cy="590" r="2.5"/><circle cx="150" cy="540" r="2"/><circle cx="385" cy="500" r="2"/><circle cx="548" cy="540" r="2"/></g>
+  <text x="42" y="772" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="18" letter-spacing="4" fill="#ffb020">সিনেমাঘর অরিজিনাল</text>
+  <text x="40" y="846" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="72" font-weight="700" fill="#ffffff">অগ্নিপথ</text>
+</svg>
