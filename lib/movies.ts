@@ -28,7 +28,7 @@ function normalizeMovie(id: string, raw: Record<string, unknown>): Movie {
   const createdAt = raw.createdAt;
   return {
     id,
-    title: String(raw.title ?? raw.name ?? "শিরোনামহীন"),
+    title: String(raw.title ?? raw.name ?? "Untitled"),
     description: String(raw.description ?? raw.desc ?? ""),
     poster: String(raw.poster ?? raw.posterUrl ?? raw.image ?? ""),
     backdrop: String(raw.backdrop ?? raw.backdropUrl ?? raw.banner ?? ""),
@@ -54,7 +54,7 @@ export async function fetchMovies(): Promise<MoviesResult> {
     .map((d) => normalizeMovie(d.id, d.data() as Record<string, unknown>))
     .filter((m) => m.videoUrl || m.poster || m.title)
     .sort((a, b) => b.createdAt - a.createdAt);
-  // Firebase-এ এখনো কোনো মুভি না থাকলে ডেমো মুভি দেখাও, যাতে সাইট খালি না থাকে।
+  // Show demo movies while the Firebase collection is empty
   if (movies.length === 0) return { movies: demoMovies, demo: true };
   return { movies, demo: false };
 }
