@@ -27,7 +27,7 @@ async function probe(url: string): Promise<boolean> {
 }
 
 async function detectAdBlock(): Promise<boolean> {
-  // ১) ফাঁদ এলিমেন্ট — অ্যাডব্লকার থাকলে এটা লুকিয়ে ফেলে
+  // 1) Bait element — ad blockers hide it
   let baitHidden = false;
   if (document.body) {
     const bait = document.createElement("div");
@@ -46,7 +46,7 @@ async function detectAdBlock(): Promise<boolean> {
     bait.remove();
   }
 
-  // ২) অ্যাড সার্ভারের রিকোয়েস্ট — ব্লক থাকলে ফেইল করে
+  // 2) Ad server requests — these fail when blocked
   const [googleOk, adsterraOk] = await Promise.all([
     probe(GOOGLE_PROBE_URL),
     probe(ADSTERRA_PROBE_URL),
@@ -86,7 +86,7 @@ export default function AdBlockGuard({ children }: { children: ReactNode }) {
     return (
       <div className="loading-screen">
         <div className="spinner" />
-        <span>যাচাই করা হচ্ছে…</span>
+        <span>Checking…</span>
       </div>
     );
   }
@@ -100,18 +100,18 @@ export default function AdBlockGuard({ children }: { children: ReactNode }) {
             <path d="M5.7 5.7l12.6 12.6" />
           </svg>
         </div>
-        <h1>অ্যাড ব্লকার শনাক্ত হয়েছে</h1>
+        <h1>Ad blocker detected</h1>
         <p>
-          এই সাইট চালাতে বিজ্ঞাপন দরকার। আপনি অ্যাড ব্লকার চালু রেখে সাইটে ঢুকতে পারবেন না।
+          Ads are needed to run this site. You cannot enter the site while an ad blocker is active.
         </p>
         <ol>
-          <li>ব্রাউজার বা অ্যাপের অ্যাড ব্লকার বন্ধ করুন।</li>
-          <li>এই সাইটটিকে ব্লক লিস্ট থেকে বাদ দিন (allow করুন)।</li>
-          <li>তারপর নিচের অপেক্ষাটি শেষ হওয়া পর্যন্ত থাকুন — পেজ নিজেই আবার চেষ্টা করবে।</li>
+          <li>Turn off the ad blocker in your browser or app.</li>
+          <li>Allow this site in the blocker&apos;s list.</li>
+          <li>Then wait below — the page will check again by itself.</li>
         </ol>
         <div className="blocker-status">
           <span className="spinner" />
-          আবার যাচাই করা হচ্ছে…
+          Checking again…
         </div>
       </div>
     </div>
