@@ -19,7 +19,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
         {movie.year ? <span className="card-year">{movie.year}</span> : null}
       </div>
       <div className="card-title">{movie.title}</div>
-      <div className="card-meta">{meta || "মুভি"}</div>
+      <div className="card-meta">{meta || "Movie"}</div>
     </Link>
   );
 }
