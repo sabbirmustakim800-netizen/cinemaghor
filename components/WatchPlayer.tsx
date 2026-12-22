@@ -10,7 +10,7 @@ type VideoGate = { kind: "preroll" | "midroll"; seconds: number } | null;
 type Props = {
   movie: Movie;
   videoRef: RefObject<HTMLVideoElement | null>;
-  // ডাউনলোডের অ্যাড গেট খোলা থাকলে মিড-রোল ট্রিগার হবে না
+  // While a download ad gate is open, do not trigger midroll
   blocked: boolean;
 };
 
@@ -29,11 +29,11 @@ export default function WatchPlayer({ movie, videoRef, blocked }: Props) {
     const v = videoRef.current;
     if (!v) return;
     v.play().catch(() => {
-      /* ব্যবহারকারী আবার প্লে চাপলে চলবে */
+      /* User can press play again */
     });
   }, [videoRef]);
 
-  // ওভারলে থেকে প্লে চাপলে: প্রি-রোল না দেখা থাকলে আগে অ্যাড, তারপর ভিডিও
+  // Play from overlay: show preroll first (if not done), then the video
   const handleStart = useCallback(() => {
     if (!preRollDone.current) {
       preRollDone.current = true;
@@ -46,7 +46,7 @@ export default function WatchPlayer({ movie, videoRef, blocked }: Props) {
   const onPlay = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
-    // প্রি-রোল না দেখা থাকলে ভিডিও থামিয়ে অ্যাড দেখাও
+    // If preroll is not done, pause the video and show the ad
     if (!preRollDone.current) {
       v.pause();
       preRollDone.current = true;
@@ -70,7 +70,7 @@ export default function WatchPlayer({ movie, videoRef, blocked }: Props) {
     lastTime.current = v.currentTime;
     if (last === null) return;
     const delta = v.currentTime - last;
-    // স্বাভাবিক প্লেব্যাকে delta প্রায় ০.২৫ সেকেন্ড; সিক ছোট হলে গুনব না
+    // Normal playback delta is about 0.25s; ignore big jumps (seeks)
     if (delta > 0 && delta <= 2.5) watched.current += delta;
     if (watched.current >= AD_TIMINGS.midrollEverySeconds) {
       watched.current = 0;
@@ -109,15 +109,15 @@ export default function WatchPlayer({ movie, videoRef, blocked }: Props) {
       />
 
       {!started || ended ? (
-        <button className="player-overlay" onClick={handleStart} aria-label="ভিডিও চালু করুন">
+        <button className="player-overlay" onClick={handleStart} aria-label="Play video">
           <span className="player-play">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
-          <span className="player-overlay-title">{ended ? "আবার দেখুন" : movie.title}</span>
+          <span className="player-overlay-title">{ended ? "Watch again" : movie.title}</span>
           <span className="player-overlay-sub">
-            {ended ? "শুরু থেকে দেখুন" : "শুরুতে ৩০ সেকেন্ডের বিজ্ঞাপন দেখানো হবে"}
+            {ended ? "Watch from the start" : "A 30-second ad plays before the video starts"}
           </span>
         </button>
       ) : null}
