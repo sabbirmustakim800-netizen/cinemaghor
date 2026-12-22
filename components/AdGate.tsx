@@ -14,17 +14,17 @@ type Props = {
 };
 
 const TITLES: Record<AdGateKind, string> = {
-  preroll: "ভিডিও শুরু হচ্ছে",
-  midroll: "বিরতি",
-  daily: "দৈনিক বিজ্ঞাপন",
-  download: "ডাউনলোড প্রস্তুত হচ্ছে",
+  preroll: "Your video is about to start",
+  midroll: "Ad break",
+  daily: "Daily ad",
+  download: "Preparing your download",
 };
 
 const MESSAGES: Record<AdGateKind, string> = {
-  preroll: "বিজ্ঞাপন শেষ হলে ভিডিওটি প্লে হবে।",
-  midroll: "বিজ্ঞাপন শেষ হলে ভিডিও আবার চলবে।",
-  daily: "প্রতিদিন একবার এই বিজ্ঞাপনটি দেখতে হয়। ধন্যবাদ!",
-  download: "বিজ্ঞাপন শেষ হলে ডাউনলোডের পরের ধাপে যাবে।",
+  preroll: "The video will play when the ad ends.",
+  midroll: "The video will continue when the ad ends.",
+  daily: "You need to watch this ad once every 24 hours. Thank you!",
+  download: "The download moves to the next step when the ad ends.",
 };
 
 export default function AdGate({ kind, seconds, step = 0, totalSteps, onDone }: Props) {
@@ -63,12 +63,12 @@ export default function AdGate({ kind, seconds, step = 0, totalSteps, onDone }: 
   const isDownload = kind === "download" && Boolean(totalSteps);
 
   return (
-    <div className="gate" role="dialog" aria-modal="true" aria-label="বিজ্ঞাপন">
+    <div className="gate" role="dialog" aria-modal="true" aria-label="Advertisement">
       <div className="gate-card">
         <div className="gate-top">
           <span className="ad-badge">
             <span className="dot" />
-            বিজ্ঞাপন
+            Ad
           </span>
           <span className="gate-timer">{remaining}s</span>
         </div>
@@ -76,7 +76,7 @@ export default function AdGate({ kind, seconds, step = 0, totalSteps, onDone }: 
         <h2 className="gate-title">{TITLES[kind]}</h2>
 
         {isDownload ? (
-          <div className="gate-dots" aria-label={`ধাপ ${step + 1} / ${totalSteps}`}>
+          <div className="gate-dots" aria-label={`Step ${step + 1} / ${totalSteps}`}>
             {Array.from({ length: totalSteps as number }).map((_, i) => (
               <i key={i} className={i <= step ? "on" : ""} />
             ))}
@@ -100,15 +100,15 @@ export default function AdGate({ kind, seconds, step = 0, totalSteps, onDone }: 
 
         <button className="btn btn-primary gate-btn" disabled={remaining > 0} onClick={finish}>
           {remaining > 0
-            ? `অপেক্ষা করুন… ${remaining} সেকেন্ড`
+            ? `Please wait… ${remaining}s`
             : isDownload
               ? step + 1 < (totalSteps as number)
-                ? "পরের ধাপে যান →"
-                : "ডাউনলোড শুরু করুন ↓"
-              : "চালিয়ে যান →"}
+                ? "Next step →"
+                : "Start download ↓"
+              : "Continue →"}
         </button>
 
-        <span className="gate-note">বিজ্ঞাপনের সাপোর্ট ছাড়া এই সাইট চলে না — ধন্যবাদ!</span>
+        <span className="gate-note">This site runs on ad support — thank you!</span>
       </div>
     </div>
   );
