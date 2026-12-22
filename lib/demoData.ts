@@ -1,0 +1,103 @@
+import type { Movie } from "./types";
+
+const V = "https://media.w3.org/2010/05";
+
+// Firebase কনফিগার না থাকলে এই ডেমো মুভিগুলো দেখাবে।
+export const demoMovies: Movie[] = [
+  {
+    id: "rater-tren",
+    title: "রাতের ট্রেন",
+    description:
+      "কুয়াশায় ঢাকা পুরোনো সেতুর ওপর একটি রাতের ট্রেন থেমে যায়। যাত্রীদের একজন বুঝতে পারেন, এই যাত্রা তিনি ভাবেননি এমন এক জায়গায় শেষ হবে।",
+    poster: "/posters/p1.svg",
+    backdrop: "/posters/p1.svg",
+    videoUrl: `${V}/bunny/trailer.mp4`,
+    downloadUrl: `${V}/bunny/trailer.mp4`,
+    year: "2025",
+    genres: ["থ্রিলার", "রহস্য"],
+    duration: "১ মিনিট",
+    rating: 8.4,
+    featured: true,
+    createdAt: 6,
+  },
+  {
+    id: "shesh-bikel",
+    title: "শেষ বিকেল",
+    description:
+      "নদীর ঘাটে শেষ বিকেলের আলোয় দুই পুরোনো বন্ধুর দেখা। একটি চিঠি আর একটি অপেক্ষা—সব মিলিয়ে একটি নরম, বিষণ্ণ প্রেমের গল্প।",
+    poster: "/posters/p2.svg",
+    backdrop: "/posters/p2.svg",
+    videoUrl: `${V}/sintel/trailer.mp4`,
+    downloadUrl: `${V}/sintel/trailer.mp4`,
+    year: "2024",
+    genres: ["রোমান্স", "ড্রামা"],
+    duration: "১ মিনিট",
+    rating: 8.1,
+    featured: false,
+    createdAt: 5,
+  },
+  {
+    id: "agnipoth",
+    title: "অগ্নিপগ",
+    description:
+      "এক রাতের ভেতর শহরের সব নিয়ম বদলে যায়। একজন প্রাক্তন পুলিশ অফিসার নিজের অতীতের বিরুদ্ধে দাঁড়িয়ে শেষ লড়াইয়ে নামে।",
+    poster: "/posters/p3.svg",
+    backdrop: "/posters/p3.svg",
+    videoUrl: `${V}/video/movie_300.mp4`,
+    downloadUrl: `${V}/video/movie_300.mp4`,
+    year: "2025",
+    genres: ["অ্যাকশন", "থ্রিলার"],
+    duration: "১ মিনিট",
+    rating: 8.7,
+    featured: false,
+    createdAt: 4,
+  },
+  {
+    id: "neel-jochona",
+    title: "নীল জোছনা",
+    description:
+      "হ্রদের ধারে পুরোনো জমিদার বাড়িতে গেলে একটি রহস্য জড়িয়ে যায় নতুন অতিথির সঙ্গে। চাঁদের আলোয় ধীরে ধীরে খুলে যায় বছরের পুরোনো দরজা।",
+    poster: "/posters/p4.svg",
+    backdrop: "/posters/p4.svg",
+    videoUrl: "https://mdn.github.io/shared-assets/videos/flower.mp4",
+    downloadUrl: "https://mdn.github.io/shared-assets/videos/flower.mp4",
+    year: "2024",
+    genres: ["রহস্য", "ড্রামা"],
+    duration: "১ মিনিট",
+    rating: 7.9,
+    featured: false,
+    createdAt: 3,
+  },
+  {
+    id: "biplob",
+    title: "বিপ্লব",
+    description:
+      "ধানখেতের কুয়াশা ভেদ করে ভোরের আলো। একটি পতাকা, একটি গ্রাম আর একটি স্বপ্ন—মুক্তির জন্য লড়াই করা মানুষের সাহসের গল্প।",
+    poster: "/posters/p5.svg",
+    backdrop: "/posters/p5.svg",
+    videoUrl: `${V}/bunny/trailer.mp4`,
+    downloadUrl: `${V}/bunny/trailer.mp4`,
+    year: "2023",
+    genres: ["ঐতিহাসিক", "ড্রামা"],
+    duration: "১ মিনিট",
+    rating: 8.9,
+    featured: false,
+    createdAt: 2,
+  },
+  {
+    id: "dub",
+    title: "ডুব",
+    description:
+      "ঝড়ের রাতে বন্যায় তলিয়ে যাওয়া গ্রাম। একটি ছোট নৌকায় একজন মানুষ শেষ ভরসা নিয়ে বেরিয়ে পড়ে—বাঁচার লড়াই।",
+    poster: "/posters/p6.svg",
+    backdrop: "/posters/p6.svg",
+    videoUrl: `${V}/bunny/trailer.mp4`,
+    downloadUrl: `${V}/bunny/trailer.mp4`,
+    year: "2025",
+    genres: ["সারভাইভাল", "থ্রিলার"],
+    duration: "৩০ সেকেন্ড",
+    rating: 8.2,
+    featured: false,
+    createdAt: 1,
+  },
+];
