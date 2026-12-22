@@ -27,6 +27,6 @@
     <circle cx="290" cy="564" r="8" fill="#ffd27a"/>
   </g>
   <g fill="#05090e"><circle cx="300" cy="574" r="18"/><path d="M272 668 Q276 592 300 592 Q326 592 330 668 Z"/></g>
-  <text x="42" y="772" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="18" letter-spacing="4" fill="#ffb020">সিনেমাঘর অনলাইন</text>
-  <text x="40" y="846" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="72" font-weight="700" fill="#ffffff">ডুব</text>
+  <text x="42" y="772" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3" fill="#ffb020">CINEMAGHOR ORIGINAL</text>
+  <text x="40" y="846" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Undertow</text>
 </svg>
