@@ -54,6 +54,8 @@ export async function fetchMovies(): Promise<MoviesResult> {
     .map((d) => normalizeMovie(d.id, d.data() as Record<string, unknown>))
     .filter((m) => m.videoUrl || m.poster || m.title)
     .sort((a, b) => b.createdAt - a.createdAt);
+  // Firebase-এ এখনো কোনো মুভি না থাকলে ডেমো মুভি দেখাও, যাতে সাইট খালি না থাকে।
+  if (movies.length === 0) return { movies: demoMovies, demo: true };
   return { movies, demo: false };
 }
 
@@ -62,6 +64,9 @@ export async function fetchMovie(id: string): Promise<{ movie: Movie | null; dem
     return { movie: demoMovies.find((m) => m.id === id) ?? null, demo: true };
   }
   const snap = await getDoc(doc(getDb(), "movies", id));
-  if (!snap.exists()) return { movie: null, demo: false };
+  if (!snap.exists()) {
+    const demo = demoMovies.find((m) => m.id === id);
+    return demo ? { movie: demo, demo: true } : { movie: null, demo: false };
+  }
   return { movie: normalizeMovie(snap.id, snap.data() as Record<string, unknown>), demo: false };
 }
