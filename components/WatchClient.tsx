@@ -44,7 +44,7 @@ export default function WatchClient({ id }: { id: string }) {
       .then(([res, all]) => {
         if (!alive) return;
         if (!res.movie) {
-          setError("এই মুভিটি পাওয়া যায়নি।");
+          setError("This movie was not found.");
           setLoading(false);
           return;
         }
@@ -63,7 +63,7 @@ export default function WatchClient({ id }: { id: string }) {
       })
       .catch(() => {
         if (!alive) return;
-        setError("মুভি লোড করা যায়নি। আবার চেষ্টা করুন।");
+        setError("Could not load the movie. Please try again.");
         setLoading(false);
       });
 
@@ -81,7 +81,7 @@ export default function WatchClient({ id }: { id: string }) {
   const startDownload = () => {
     const m = movie;
     if (!m?.downloadUrl) {
-      setToast("এই মুভির ডাউনলোড লিংক নেই।");
+      setToast("This movie has no download link.");
       return;
     }
     videoRef.current?.pause();
@@ -110,7 +110,7 @@ export default function WatchClient({ id }: { id: string }) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setToast("ডাউনলোড শুরু হয়েছে");
+    setToast("Download started");
   };
 
   if (loading) {
@@ -127,10 +127,10 @@ export default function WatchClient({ id }: { id: string }) {
     return (
       <div className="container watch-page">
         <div className="empty-state">
-          <h2>মুভি পাওয়া যায়নি</h2>
-          <p>{error || "এই মুভিটি সরানো হয়েছে অথবা লিংকটি ভুল।"}</p>
+          <h2>Movie not found</h2>
+          <p>{error || "This movie was removed or the link is wrong."}</p>
           <Link href="/" className="btn btn-primary">
-            ← হোমে ফিরুন
+            ← Back to Home
           </Link>
         </div>
       </div>
@@ -174,21 +174,21 @@ export default function WatchClient({ id }: { id: string }) {
                   <path d="M7 11l5 5 5-5" />
                   <path d="M4 20h16" />
                 </svg>
-                ডাউনলোড করুন
-                <span className="btn-hint">১ মিনিটে ৩টি বিজ্ঞাপন</span>
+                Download
+                <span className="btn-hint">3 ads in 1 minute</span>
               </button>
             </div>
 
             {demo ? (
               <p className="demo-note">
-                ডেমো মুভি — Firebase কনফিগার করলে আপনার মুভি এখানে দেখাবে।
+                Demo movie — add your movies in Firebase to show them here.
               </p>
             ) : null}
           </div>
 
           {related.length > 0 ? (
             <section className="related">
-              <h2 className="section-title">আরও দেখুন</h2>
+              <h2 className="section-title">More Like This</h2>
               <div className="movie-grid related-grid">
                 {related.map((m) => (
                   <MovieCard key={m.id} movie={m} />
@@ -201,12 +201,12 @@ export default function WatchClient({ id }: { id: string }) {
         {isDesktop ? (
           <aside className="watch-side">
             <div className="side-ad">
-              <div className="ad-label">বিজ্ঞাপন</div>
+              <div className="ad-label">Advertisement</div>
               <AdUnit unit={UNITS.banner300} />
             </div>
             <div className="side-note">
-              <b>টিপস</b>
-              <p>ভিডিওর শুরুতে ৩০ সেকেন্ড, প্রতি ২০ মিনিটে ৩০ সেকেন্ড এবং দিনে একবার ৩০ সেকেন্ডের বিজ্ঞাপন দেখানো হয়।</p>
+              <b>Tip</b>
+              <p>A 30-second ad plays at the start, every 20 minutes, and once a day.</p>
             </div>
           </aside>
         ) : null}
