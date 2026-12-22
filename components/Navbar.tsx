@@ -8,17 +8,17 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="container nav-inner">
-        <Link href="/" className="logo" aria-label="সিনেমাঘর হোম">
+        <Link href="/" className="logo" aria-label="CinemaGhor home">
           <span className="logo-mark">▶</span>
           <span>
-            সিনেমা<b>ঘর</b>
+            Cinema<b>Ghor</b>
           </span>
         </Link>
-        <nav className="nav-links" aria-label="মূল মেনু">
+        <nav className="nav-links" aria-label="Main menu">
           <Link href="/" className={`nav-link ${pathname === "/" ? "active" : ""}`}>
-            হোম
+            Home
           </Link>
-          <span className="nav-badge">ফ্রি মুভি</span>
+          <span className="nav-badge">Free Movies</span>
         </nav>
       </div>
     </header>
