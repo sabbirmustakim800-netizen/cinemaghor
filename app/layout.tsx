@@ -4,14 +4,15 @@ import "./css/base.css";
 import "./css/home.css";
 import "./css/watch.css";
 import "./css/ads.css";
+import "./css/admin.css";
 import AdBlockGuard from "@/components/AdBlockGuard";
 import AdScripts from "@/components/AdScripts";
 import DailyAdRunner from "@/components/DailyAdRunner";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "সিনেমাঘর — ফ্রি মুভি স্ট্রিমিং",
-  description: "নতুন ও জনপ্রিয় মুভি অনলাইনে দেখুন ও ডাউনলোড করুন — সিনেমাঘর।",
+  title: "CinemaGhor — Free Movie Streaming",
+  description: "Watch and download new and popular movies online — CinemaGhor.",
 };
 
 export const viewport: Viewport = {
@@ -22,12 +23,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main>{children}</main>
           <footer className="footer">
             <div className="container">
-              © {new Date().getFullYear()} সিনেমাঘর — সব মুভি ফ্রিতে দেখুন। বিজ্ঞাপনের সাপোর্টে সাইটটি চলে।
+              © {new Date().getFullYear()} CinemaGhor — Watch every movie free. Ads keep this site running.
             </div>
           </footer>
         </AdBlockGuard>
