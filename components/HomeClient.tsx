@@ -9,6 +9,8 @@ import { fetchMovies } from "@/lib/movies";
 import type { Movie } from "@/lib/types";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
+const ALL = "All";
+
 type State = {
   loading: boolean;
   movies: Movie[];
@@ -24,7 +26,7 @@ export default function HomeClient() {
     error: null,
   });
   const [query, setQuery] = useState("");
-  const [genre, setGenre] = useState("সব");
+  const [genre, setGenre] = useState(ALL);
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   const load = useCallback(async () => {
@@ -37,7 +39,7 @@ export default function HomeClient() {
         loading: false,
         movies: [],
         demo: false,
-        error: "মুভির তালিকা লোড করা যায়নি। Firebase কনফিগারেশন ও ইন্টারনেট সংযোগ দেখুন।",
+        error: "Could not load the movie list. Check your Firebase configuration and internet connection.",
       });
     }
   }, []);
@@ -49,13 +51,13 @@ export default function HomeClient() {
   const genres = useMemo(() => {
     const set = new Set<string>();
     state.movies.forEach((m) => (m.genres || []).forEach((g) => set.add(g)));
-    return ["সব", ...Array.from(set)];
+    return [ALL, ...Array.from(set)];
   }, [state.movies]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return state.movies.filter((m) => {
-      const genreOk = genre === "সব" || (m.genres || []).includes(genre);
+      const genreOk = genre === ALL || (m.genres || []).includes(genre);
       const queryOk =
         !q ||
         m.title.toLowerCase().includes(q) ||
@@ -88,10 +90,10 @@ export default function HomeClient() {
     return (
       <div className="container">
         <div className="empty-state">
-          <h2>কিছু ভুল হয়েছে</h2>
+          <h2>Something went wrong</h2>
           <p>{state.error}</p>
           <button className="btn btn-primary" onClick={load}>
-            আবার চেষ্টা করুন
+            Try again
           </button>
         </div>
       </div>
@@ -109,7 +111,7 @@ export default function HomeClient() {
             }}
           >
             <div className="hero-inner">
-              <span className="hero-kicker">★ ফিচার্ড মুভি</span>
+              <span className="hero-kicker">★ Featured Movie</span>
               <h1 className="hero-title">{featured.title}</h1>
               <div className="meta-row">
                 {featured.rating ? <span className="rating-pill">★ {featured.rating.toFixed(1)}</span> : null}
@@ -124,30 +126,30 @@ export default function HomeClient() {
               <p className="hero-desc">{featured.description}</p>
               <div className="hero-actions">
                 <Link href={`/watch/${featured.id}`} className="btn btn-primary">
-                  ▶ এখনই দেখুন
+                  ▶ Watch Now
                 </Link>
                 <Link href={`/watch/${featured.id}`} className="btn btn-ghost" prefetch={false}>
-                  ডাউনলোড
+                  Download
                 </Link>
               </div>
             </div>
           </section>
         ) : (
           <div className="empty-state">
-            <h2>এখনো কোনো মুভি নেই</h2>
-            <p>Firebase Firestore-এর “movies” কালেকশনে মুভি যোগ করলে এখানে দেখাবে।</p>
+            <h2>No movies yet</h2>
+            <p>Add movies to the “movies” collection in Firebase Firestore to see them here.</p>
           </div>
         )}
 
         {state.demo ? (
           <p className="demo-note">
-            এখন ডেমো ডাটা দেখাচ্ছে। Firebase কনফিগার করলে আপনার নিজের মুভিগুলো এখানে আসবে।
+            Showing demo data right now. Add your own movies in Firebase to replace it.
           </p>
         ) : null}
 
         <div className="ad-strip">
           <div>
-            <div className="ad-label">বিজ্ঞাপন</div>
+            <div className="ad-label">Advertisement</div>
             <AdUnit unit={isDesktop ? UNITS.banner728 : UNITS.banner320} />
           </div>
         </div>
@@ -155,8 +157,8 @@ export default function HomeClient() {
         <section>
           <div className="section-head">
             <h2 className="section-title">
-              সব মুভি
-              <small>{filtered.length}টি মুভি পাওয়া গেছে</small>
+              All Movies
+              <small>{filtered.length} movies found</small>
             </h2>
             <div className="search-box">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -165,10 +167,10 @@ export default function HomeClient() {
               </svg>
               <input
                 type="search"
-                placeholder="মুভি খুঁজুন…"
+                placeholder="Search movies…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                aria-label="মুভি খুঁজুন"
+                aria-label="Search movies"
               />
             </div>
           </div>
@@ -193,13 +195,13 @@ export default function HomeClient() {
             </div>
           ) : (
             <div className="empty-state">
-              <p>এই খোঁজে কোনো মুভি পাওয়া যায়নি।</p>
+              <p>No movies matched your search.</p>
             </div>
           )}
         </section>
 
         <section className="sponsor-box">
-          <div className="ad-label">স্পনসরড</div>
+          <div className="ad-label">Sponsored</div>
           <AdUnit unit={UNITS.container} />
         </section>
       </div>
