@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1610"/><stop offset=".45" stop-color="#3a4a2a"/><stop offset=".7" stop-color="#e0a23a"/><stop offset=".82" stop-color="#f6cf7a"/><stop offset="1" stop-color="#0c120a"/>
+    </linearGradient>
+    <radialGradient id="ray" cx=".68" cy=".68" r=".45">
+      <stop offset="0" stop-color="#fff2c0" stop-opacity=".9"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#ray)"/>
+  <g opacity=".25" stroke="#fff" stroke-width="3"><path d="M408 612 L180 280"/><path d="M408 612 L300 200"/><path d="M408 612 L470 240"/><path d="M408 612 L580 380"/></g>
+  <circle cx="408" cy="612" r="86" fill="#ffe9a8" opacity=".9"/>
+  <path d="M0 660 Q150 630 300 650 Q450 670 600 640 L600 900 L0 900 Z" fill="#0c140c"/>
+  <g stroke="#16210f" stroke-width="3" opacity=".8"><path d="M0 730 Q300 700 600 720"/><path d="M0 780 Q300 750 600 770"/><path d="M0 840 Q300 810 600 830"/></g>
+  <g fill="#0a0f08">
+    <circle cx="250" cy="520" r="20"/>
+    <path d="M214 660 Q224 548 250 546 Q278 548 286 660 Z"/>
+    <path d="M286 560 L330 500" stroke="#0a0f08" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M330 500 L450 470 L430 520 L345 540 Z" fill="#1f7a44"/>
+  <circle cx="352" cy="510" r="10" fill="#e63946"/>
+  <text x="42" y="772" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="18" letter-spacing="4" fill="#1a1200">সিনেমাঘর অরিজিনাল</text>
+  <text x="40" y="846" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="72" font-weight="700" fill="#ffffff">বিপ্লব</text>
+</svg>

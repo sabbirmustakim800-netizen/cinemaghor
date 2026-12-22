@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1526"/><stop offset=".5" stop-color="#12283e"/><stop offset=".72" stop-color="#1b3a52"/><stop offset="1" stop-color="#050a12"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb020" stop-opacity=".45"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <g stroke="#9fc3e8" stroke-width="2" opacity=".28">
+    <path d="M40 40 L10 220"/><path d="M140 20 L96 260"/><path d="M240 60 L200 280"/><path d="M350 10 L310 250"/><path d="M460 50 L418 280"/><path d="M560 30 L520 260"/>
+    <path d="M80 320 L40 560"/><path d="M190 300 L150 540"/><path d="M300 340 L256 580"/><path d="M410 300 L370 540"/><path d="M520 330 L480 570"/>
+  </g>
+  <path d="M440 90 L470 180 L445 180 L485 280 L452 280 L500 400" fill="none" stroke="#e8f4ff" stroke-width="5" stroke-linejoin="round" opacity=".85"/>
+  <g fill="#071019" opacity=".9">
+    <path d="M0 560 Q80 520 160 560 L160 620 L0 620 Z"/>
+    <path d="M200 570 Q280 530 360 566 L360 630 L200 630 Z"/>
+    <path d="M420 560 Q500 528 600 566 L600 640 L420 640 Z"/>
+  </g>
+  <rect x="0" y="630" width="600" height="270" fill="#081420"/>
+  <g fill="#132a3d" opacity=".8"><rect x="40" y="680" width="200" height="4"/><rect x="300" y="710" width="220" height="4"/><rect x="90" y="750" width="170" height="4"/></g>
+  <g>
+    <circle cx="290" cy="600" r="70" fill="url(#lamp)"/>
+    <path d="M220 640 Q300 690 392 636 L372 676 Q300 712 240 676 Z" fill="#05090e"/>
+    <rect x="284" y="560" width="12" height="46" rx="4" fill="#05090e"/>
+    <circle cx="290" cy="564" r="8" fill="#ffd27a"/>
+  </g>
+  <g fill="#05090e"><circle cx="300" cy="574" r="18"/><path d="M272 668 Q276 592 300 592 Q326 592 330 668 Z"/></g>
+  <text x="42" y="772" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="18" letter-spacing="4" fill="#ffb020">সিনেমাঘর অনলাইন</text>
+  <text x="40" y="846" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="72" font-weight="700" fill="#ffffff">ডুব</text>
+</svg>
