@@ -29,7 +29,7 @@ body {
     radial-gradient(700px 400px at -10% 10%, rgba(255, 77, 94, 0.08), transparent 60%);
   background-repeat: no-repeat;
   color: var(--text);
-  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -60,7 +60,9 @@ img {
   padding: 0 20px;
 }
 
+
 /* Navbar */
+
 .nav {
   position: sticky;
   top: 0;
@@ -133,7 +135,9 @@ img {
   white-space: nowrap;
 }
 
+
 /* Buttons */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -175,7 +179,9 @@ img {
   background: rgba(255, 255, 255, 0.14);
 }
 
+
 /* Empty / toast / footer */
+
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -238,7 +244,9 @@ img {
   text-align: center;
 }
 
+
 /* Skeletons */
+
 .sk {
   background: linear-gradient(90deg, #111420 25%, #1a1f30 37%, #111420 63%);
   background-size: 400% 100%;
@@ -287,3 +295,4 @@ img {
   width: 35%;
   height: 18px;
 }
+
