@@ -28,6 +28,13 @@ function uploadErrorMessage(err: unknown): string {
     case "storage/invalid-checksum":
     case "storage/server-file-wrong-size":
       return "Upload failed. Try again.";
+    case "storage/unknown": {
+      const status = (err as { serverResponse?: string })?.serverResponse || "";
+      if (status.includes("404") || status.includes("not found")) {
+        return "Firebase Storage is not set up yet. Open Firebase Console, go to Storage, and click Get started.";
+      }
+      return "Upload failed. Check your Firebase Storage settings and try again.";
+    }
     default:
       return "Upload failed. Check your internet connection and try again.";
   }
