@@ -12,7 +12,7 @@ Ads come from your Adsterra codes.
 - **Daily ad**: one 30-second ad every 24 hours (saved in the browser)
 - **Download ads**: 3 ads per download click (20 seconds each = 1 minute total), then the download starts
 - **Adblock block**: the site cannot be entered while an ad blocker is active; it opens again by itself after the blocker is turned off
-- **Admin panel**: add, edit and delete movies at `/admin`
+- **Admin panel**: add, edit and delete movies at `/admin`, with direct uploads to Firebase Storage
 - All timings are in `lib/adConfig.ts`
 
 ## Firebase Setup
@@ -44,6 +44,22 @@ service cloud.firestore {
 }
 ```
 
+5. Storage Rules (for direct uploads from the admin panel — everyone can view, only signed-in admins can upload):
+
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+```
+
+Firebase Console → **Storage** → Get started, then paste the rules above in the **Rules** tab and publish. If Firebase asks for the Blaze plan to use Storage, enable billing for the project.
+
 ## Admin Panel (`/admin`)
 
 The admin panel signs in with **Firebase Authentication (Email/Password)**.
@@ -52,6 +68,13 @@ The admin panel signs in with **Firebase Authentication (Email/Password)**.
 2. **Users** tab → **Add user** → enter your admin email and a strong password.
 3. Open `https://<your-site>/admin` and sign in with that account.
 4. Use the form to add a movie. Fill in the fields and click **Add Movie**. Edit or delete from the list below.
+
+### Uploads vs. links
+
+For video, poster, and backdrop you can either:
+
+- Click **Upload video / Upload poster / Upload backdrop** to upload a file from your device. It is stored in Firebase Storage (`videos/`, `posters/`, `backdrops/`) and the field fills with its download URL automatically. Progress is shown while it uploads.
+- Paste a link instead: any direct `.mp4` / image URL, or a Pixeldrain link (`https://pixeldrain.com/u/...`). Pixeldrain links are rewritten to a same-origin `/api/media/{id}` proxy, because Pixeldrain blocks hotlinking from browsers on free accounts.
 
 Only accounts you create in Firebase Authentication can sign in, so do not share the admin password.
 
