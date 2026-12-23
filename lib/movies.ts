@@ -1,6 +1,7 @@
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import { getDb, isFirebaseConfigured } from "./firebase";
 import { demoMovies } from "./demoData";
+import { toDirectMediaUrl } from "./media";
 import type { Movie } from "./types";
 
 function toMillis(value: unknown): number {
@@ -30,10 +31,10 @@ function normalizeMovie(id: string, raw: Record<string, unknown>): Movie {
     id,
     title: String(raw.title ?? raw.name ?? "Untitled"),
     description: String(raw.description ?? raw.desc ?? ""),
-    poster: String(raw.poster ?? raw.posterUrl ?? raw.image ?? ""),
-    backdrop: String(raw.backdrop ?? raw.backdropUrl ?? raw.banner ?? ""),
-    videoUrl: String(raw.videoUrl ?? raw.video ?? raw.url ?? ""),
-    downloadUrl: String(raw.downloadUrl ?? raw.download ?? ""),
+    poster: toDirectMediaUrl(String(raw.poster ?? raw.posterUrl ?? raw.image ?? "")),
+    backdrop: toDirectMediaUrl(String(raw.backdrop ?? raw.backdropUrl ?? raw.banner ?? "")),
+    videoUrl: toDirectMediaUrl(String(raw.videoUrl ?? raw.video ?? raw.url ?? "")),
+    downloadUrl: toDirectMediaUrl(String(raw.downloadUrl ?? raw.download ?? ""), "download"),
     year: raw.year !== undefined && raw.year !== null ? String(raw.year) : "",
     genres,
     duration: String(raw.duration ?? ""),
@@ -54,7 +55,7 @@ export async function fetchMovies(): Promise<MoviesResult> {
     .map((d) => normalizeMovie(d.id, d.data() as Record<string, unknown>))
     .filter((m) => m.videoUrl || m.poster || m.title)
     .sort((a, b) => b.createdAt - a.createdAt);
-  // Show demo movies while the Firebase collection is empty
+  // Firebase-এ এখনো কোনো মুভি না থাকলে ডেমো মুভি দেখাও, যাতে সাইট খালি না থাকে।
   if (movies.length === 0) return { movies: demoMovies, demo: true };
   return { movies, demo: false };
 }
