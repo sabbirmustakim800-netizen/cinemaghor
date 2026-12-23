@@ -11,7 +11,7 @@ const PIXELDRAIN_RE =
 export function toDirectMediaUrl(input: string, kind: MediaKind = "stream"): string {
   const url = (input || "").trim();
   if (!url) return url;
-  const = url.match(PIXELDRAIN_RE);
+  const m = url.match(PIXELDRAIN_RE);
   if (!m) return url;
   const id = m[1];
   return kind === "download" ? `/api/media/${id}?download=1` : `/api/media/${id}`;
