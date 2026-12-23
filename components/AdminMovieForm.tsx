@@ -68,7 +68,10 @@ export default function AdminMovieForm({
             value={form.videoUrl}
             onChange={(e) => setField("videoUrl", e.target.value)}
           />
-          <span className="field-hint">Direct video link (mp4).</span>
+          <span className="field-hint">
+            Direct video link (mp4). Pixeldrain share links (pixeldrain.com/u/…) also work — they
+            change to the direct link automatically.
+          </span>
         </div>
 
         <div className="field">
@@ -80,7 +83,10 @@ export default function AdminMovieForm({
             value={form.downloadUrl}
             onChange={(e) => setField("downloadUrl", e.target.value)}
           />
-          <span className="field-hint">Leave empty to disable the download button.</span>
+          <span className="field-hint">
+            Direct file link (mp4). Pixeldrain share links also work. Leave empty to disable the
+            download button.
+          </span>
         </div>
 
         <div className="field">
@@ -92,7 +98,9 @@ export default function AdminMovieForm({
             value={form.poster}
             onChange={(e) => setField("poster", e.target.value)}
           />
-          <span className="field-hint">Portrait image (2:3 works best).</span>
+          <span className="field-hint">
+            Portrait image (2:3 works best). Pixeldrain image links also work.
+          </span>
         </div>
 
         <div className="field">
