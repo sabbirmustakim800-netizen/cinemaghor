@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
+import UploadButton from "./UploadButton";
 
 export type MovieFormState = {
   title: string;
@@ -69,9 +70,17 @@ export default function AdminMovieForm({
             onChange={(e) => setField("videoUrl", e.target.value)}
           />
           <span className="field-hint">
-            Direct video link (mp4). Pixeldrain share links (pixeldrain.com/u/…) also work — they
-            change to the direct link automatically.
+            Upload an .mp4 from your device, or paste a link. Pixeldrain share links also work.
           </span>
+          <UploadButton
+            kind="video"
+            accept="video/mp4,video/webm,video/*"
+            label="Upload video"
+            onDone={(url) => {
+              setField("videoUrl", url);
+              if (!form.downloadUrl.trim()) setField("downloadUrl", url);
+            }}
+          />
         </div>
 
         <div className="field">
@@ -84,8 +93,7 @@ export default function AdminMovieForm({
             onChange={(e) => setField("downloadUrl", e.target.value)}
           />
           <span className="field-hint">
-            Direct file link (mp4). Pixeldrain share links also work. Leave empty to disable the
-            download button.
+            Filled from the video upload when empty. Leave empty to disable the download button.
           </span>
         </div>
 
@@ -98,9 +106,13 @@ export default function AdminMovieForm({
             value={form.poster}
             onChange={(e) => setField("poster", e.target.value)}
           />
-          <span className="field-hint">
-            Portrait image (2:3 works best). Pixeldrain image links also work.
-          </span>
+          <span className="field-hint">Portrait image (2:3 works best). Upload or paste a link.</span>
+          <UploadButton
+            kind="poster"
+            accept="image/*"
+            label="Upload poster"
+            onDone={(url) => setField("poster", url)}
+          />
         </div>
 
         <div className="field">
@@ -113,6 +125,12 @@ export default function AdminMovieForm({
             onChange={(e) => setField("backdrop", e.target.value)}
           />
           <span className="field-hint">Optional wide image for the hero and player. Falls back to the poster.</span>
+          <UploadButton
+            kind="backdrop"
+            accept="image/*"
+            label="Upload backdrop"
+            onDone={(url) => setField("backdrop", url)}
+          />
         </div>
 
         <div className="field">
