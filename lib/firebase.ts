@@ -19,7 +19,7 @@ let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 let auth: Auth | null = null;
 
-function getFirebaseApp(): FirebaseApp {
+export function getFirebaseApp(): FirebaseApp {
   if (!app) {
     app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   }
