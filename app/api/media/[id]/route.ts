@@ -5,6 +5,9 @@ export const runtime = "nodejs";
 
 const ID_RE = /^[A-Za-z0-9]+$/;
 
+const UPSTREAM_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+
 /**
  * Proxy for pixeldrain files. Pixeldrain blocks hotlinking from browsers on
  * free accounts, so the site streams the file through this same-origin route.
@@ -19,7 +22,10 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
   const download = req.nextUrl.searchParams.get("download") === "1";
   const upstreamUrl = `https://pixeldrain.com/api/file/${id}${download ? "?download" : ""}`;
 
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = {
+    "User-Agent": UPSTREAM_UA,
+    Accept: "*/*",
+  };
   const range = req.headers.get("range");
   if (range) headers.Range = range;
 
@@ -31,7 +37,10 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
   }
 
   if (upstream.status !== 200 && upstream.status !== 206 && upstream.status !== 416) {
-    return new Response("File not available", { status: 404 });
+    return new Response(`File not available (upstream ${upstream.status})`, {
+      status: 502,
+      headers: { "x-upstream-status": String(upstream.status) },
+    });
   }
 
   const out = new Headers();
