@@ -188,6 +188,31 @@
   background: rgba(255, 77, 94, 0.24);
 }
 
+.upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.upload-pct {
+  flex: 1;
+  min-width: 100px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.upload-pct span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
 @media (max-width: 640px) {
   .admin-form {
     grid-template-columns: 1fr;
